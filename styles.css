@@ -1,0 +1,321 @@
+:root{
+  --page-bg:#ffffff; /* clean white page background */
+  --section-tint-start: rgba(246, 255, 250, 1); /* soft green gradient start */
+  --section-tint-end: rgba(240, 255, 245, 1);   /* soft green gradient end */
+  --primary:#188461; /* WCAG AA friendly */
+  --primary-600:#136a4d;
+  --accent:#252927; /* WCAG AA friendly */
+  --muted:#556565;
+  --glass:rgba(255,255,255,0.55);
+  --glass-2:rgba(255,255,255,0.06);
+  --card-shadow-1: 0 10px 30px rgba(11,18,20,0.08);
+  --card-shadow-2: 0 2px 8px rgba(11,18,20,0.04);
+  --radius:14px;
+  --max-width:1200px;
+}
+/* Skip link */
+.skip-link{position:absolute;left:0;top:0;transform:translateY(-120%);background:var(--primary);color:#fff;padding:.6rem .9rem;border-bottom-right-radius:8px;z-index:60}
+.skip-link:focus{transform:translateY(0);outline:none}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+/* Page background */
+body{margin:0;background:var(--page-bg);color:#0b1220;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:var(--max-width);margin:0 auto;padding:1.25rem}
+
+/* Header */
+.site-header{position:sticky;top:0;background:rgba(255,255,255,0.6);backdrop-filter:blur(8px) saturate(120%);border-bottom:1px solid rgba(30,80,60,0.04);z-index:40}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:Poppins,Inter,system-ui;font-weight:700;color:var(--primary);text-decoration:none;font-size:1.25rem;letter-spacing:-0.2px}
+.nav{display:flex;gap:0.5rem;align-items:center}
+.nav a{color:#133a2f;text-decoration:none;padding:.5rem .6rem;border-radius:10px;font-weight:600;font-size:.95rem;position:relative}
+.nav a::after{content:'';position:absolute;left:14%;right:14%;height:2px;background:var(--primary);bottom:-6px;transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.nav a:hover::after,.nav a:focus::after{transform:scaleX(1)}
+.nav a:hover{color:var(--primary)}
+.nav-toggle{display:none;background:transparent;border:1px solid rgba(31,166,122,0.12);padding:.5rem .7rem;border-radius:10px;color:var(--primary);font-weight:600}
+
+/* Hero */
+.hero{padding:1.25rem 0 0.6rem}
+.hero-inner{display:flex;gap:1rem;align-items:center}
+.hero-text{flex:1;min-width:220px}
+.hero-text h1{font-family:Poppins,Inter,system-ui;font-size:3rem;margin:0;color: #063a2b;line-height:1.02}
+.hero-text p{color:var(--muted);margin:0.6rem 0 0.9rem;font-size:1.02rem;max-width:52ch}
+.hero-images{flex:0.95;display:flex;justify-content:flex-end;align-items:center}
+
+/* Hero badge (pill) */
+.hero-badge{display:inline-block;padding:6px 12px;background:rgba(29,161,115,0.10);color:var(--primary-600);font-weight:600;border-radius:999px;font-size:0.92rem;margin-bottom:0.6rem}
+@media (max-width:640px){
+  .hero-badge{font-size:0.85rem;padding:5px 10px}
+}
+
+/* Bring benefits slightly higher for a tighter hero layout */
+.container.benefits{margin-top:-0.6rem}
+@media (max-width:840px){
+  .container.benefits{margin-top:0.8rem}
+}
+/* Display the image exactly as stored: no cropping, no zooming, no overlays or filters. */
+.hero-images img{
+  display:block;
+  width:auto;        /* do not force width */
+  max-width:100%;    /* allow downscaling to fit viewport but do not crop or zoom */
+  height:auto;       /* preserve aspect ratio */
+  object-fit:unset;  /* do not crop */
+  border-radius:0;   /* no rounding */
+  box-shadow:none;   /* no shadows */
+  filter:none;       /* no color adjustments */
+  transform:none;    /* no transforms */
+  transition:transform .4s ease;
+}
+.hero-decor{position:relative}
+.hero .btn{padding:.8rem 1.15rem;border-radius:14px;font-weight:700}
+.btn{display:inline-block;border-radius:999px;border:1px solid transparent;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;box-shadow:0 8px 24px rgba(31,166,122,0.18);transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .28s cubic-bezier(.2,.9,.3,1),background .18s ease}
+
+/* Hero CTA specific stronger hover */
+.hero .btn{transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .28s cubic-bezier(.2,.9,.3,1)}
+.hero .btn:hover,.hero .btn:focus{transform:translateY(-8px) scale(1.06);box-shadow:0 44px 112px rgba(31,166,122,0.26);outline:none}
+
+/* Grids and cards */
+.grid{display:grid;gap:1rem;align-items:stretch}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.55));padding:1.15rem;border-radius:var(--radius);box-shadow:var(--card-shadow-1),var(--card-shadow-2);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(8px) saturate(140%);transition:all .3s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;will-change:transform,box-shadow}
+.card:hover,.card:focus-within{transform:translateY(-12px) scale(1.05);box-shadow:0 50px 140px rgba(11,18,20,0.18),0 20px 60px rgba(11,18,20,0.08),0 0 30px rgba(24,132,97,0.16);border-color:rgba(19,132,97,0.16);cursor:pointer}
+.plan h3{margin:0 0 .5rem;font-family:Poppins,Inter;font-weight:600}
+
+/* Card icon styling — used in Benefits and Nutrition sections */
+.card-icon{display:flex;justify-content:center;align-items:center;margin-bottom:0.6rem;color:var(--primary);font-size:36px}
+.card-icon .fa-solid{display:inline-block}
+@media (max-width:640px){
+  .card-icon{font-size:32px;margin-bottom:0.5rem}
+}
+
+/* Icon accent colors for quick recognition */
+.card-icon.icon-energy{color:#ff9f1a}    /* orange/yellow */
+.card-icon.icon-health{color:#eb0808}    /* red */
+.card-icon.icon-clarity{color:#6b46c1}   /* purple/blue */
+
+.card-icon.icon-proteins{color:#f97316}  /* orange */
+.card-icon.icon-carbs{color:#d4a017}     /* golden */
+.card-icon.icon-fats{color:var(--primary)} /* green */
+.card-icon.icon-vitamins{color:#e53e3e}  /* red */
+.card-icon.icon-water{color:#2563eb}     /* blue */
+
+.section{padding:3rem 0;border-top:1px solid rgba(10,30,20,0.03)}
+.section:nth-of-type(even){background:linear-gradient(180deg,var(--section-tint-start),var(--section-tint-end))}
+
+/* Nutrition guide spacing and alignment fixes */
+#nutrition .grid{gap:1.25rem;align-items:stretch}
+#nutrition .grid + .card{margin-top:1.25rem}
+#nutrition > .card{width:100%}
+.bmi-card input,.contact-card input,.contact-card textarea{width:100%;padding:.85rem;border-radius:12px;border:1px solid rgba(10,30,20,0.06);margin-bottom:.75rem;background:rgba(255,255,255,0.8)}
+.bmi-card button{margin-top:.5rem}
+
+/* BMI Calculator - prominent Calculate button */
+#bmi .bmi-card{position:relative}
+#bmi .bmi-card .btn{
+  display:block;
+  margin:1rem auto 0; /* center within the card */
+  height:56px; /* within 50-60px requirement */
+  min-height:50px;
+  padding:14px 32px;
+  font-size:18px;
+  font-weight:700;
+  border-radius:12px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  color:#fff;
+  border:0;
+  box-shadow:0 10px 30px rgba(24,132,97,0.14),0 4px 10px rgba(6,58,43,0.06);
+  transition:transform .18s ease,box-shadow .22s ease,background .18s ease;
+  text-align:center;
+}
+#bmi .bmi-card .btn:hover,#bmi .bmi-card .btn:focus{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 20px 48px rgba(24,132,97,0.18),0 8px 24px rgba(6,58,43,0.08);
+  outline:none;
+}
+
+/* Mobile: make the button comfortably full-width while preserving padding */
+@media (max-width:640px){
+  #bmi .bmi-card .btn{width:100%;max-width:480px;padding:14px 20px;height:52px}
+}
+
+.tips{min-height:80px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.05rem}
+
+/* Daily Tips — increased spacing, padding, radius, and subtle shadows */
+#tips{padding:4rem 0 4.5rem}
+#tips .tips{min-height:100px;margin-bottom:1.75rem}
+#tips .grid-3{grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch}
+#tips .grid-3 .card{border-radius:18px;padding:1.25rem;box-shadow:0 10px 28px rgba(6,58,43,0.06),0 4px 12px rgba(6,58,43,0.04);display:flex;flex-direction:column;justify-content:space-between}
+
+/* Ensure adequate spacing on smaller screens */
+@media (max-width:840px){
+  #tips{padding:3rem 0}
+  #tips .grid-3{grid-template-columns:1fr;gap:24px}
+  #tips .tips{margin-bottom:1rem}
+}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,rgba(12,34,28,0.02),rgba(12,34,28,0.04));padding:2rem 0;margin-top:2.5rem;border-top:1px solid rgba(10,30,20,0.03)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.footer-inner strong{font-family:Poppins,Inter;font-size:1.05rem}
+.footer-nav{display:flex;gap:1rem}
+.footer-nav a{color:#234936;text-decoration:none;padding:.35rem .45rem;border-radius:8px}
+.footer-nav a:hover{background:rgba(35,130,75,0.06)}
+.copyright{text-align:center;padding:.8rem;color:var(--muted);font-size:.92rem}
+
+/* Footer signature-style quote */
+.hero-quote{
+  font-size:22px;
+  font-weight:700;
+  color:var(--primary);
+  margin:1.1rem 0 1rem;
+  padding:0.6rem 1rem;
+  padding-left:1rem;
+  border-left:4px solid rgba(24,132,97,0.14);
+  background:linear-gradient(90deg, rgba(31,166,122,0.02), transparent);
+  border-radius:8px;
+  font-style:italic;
+  display:inline-block;
+}
+
+@media (max-width:640px){
+  .hero-quote{font-size:18px}
+}
+
+/* Socials in contact section */
+.socials{display:flex;gap:20px;align-items:center}
+.socials a{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;transition:transform .18s ease,color .18s ease}
+.socials a .fa-brands{font-size:1.25rem;line-height:1}
+.social-label{font-weight:600}
+.socials a:hover,.socials a:focus{transform:translateY(-3px) scale(1.06);color:var(--primary);outline:none}
+@media (max-width:640px){
+  .socials{gap:16px}
+  .socials a .fa-brands{font-size:1.1rem}
+  .social-label{font-size:0.95rem}
+}
+
+/* New Contact cards */
+.contact-section{text-align:center}
+.contact-sub{max-width:760px;margin:0.4rem auto 1.6rem;color:var(--muted);font-size:1rem}
+.contact-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;align-items:stretch;justify-items:center}
+.contact-card{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,255,250,0.98));padding:1.1rem 1.25rem;border-radius:16px;box-shadow:0 12px 30px rgba(6,58,43,0.08),0 3px 10px rgba(6,58,43,0.04);border:1px solid rgba(20,80,60,0.06);transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s ease,box-shadow .22s ease;max-width:520px;width:100%}
+.contact-card{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,255,250,0.98));padding:1.1rem 1.25rem;border-radius:16px;box-shadow:0 12px 30px rgba(6,58,43,0.08),0 3px 10px rgba(6,58,43,0.04);border:1px solid rgba(20,80,60,0.06);transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s ease,border-color .18s ease,background .18s ease;max-width:520px;width:100%;cursor:pointer}
+.contact-card:focus,.contact-card:hover{transform:translateY(-14px) scale(1.08);box-shadow:0 70px 220px rgba(6,58,43,0.22),0 30px 100px rgba(11,18,20,0.12),0 0 44px rgba(24,132,97,0.24);outline:3px solid rgba(24,132,97,0.14);border-color:rgba(19,132,97,0.18)}
+.contact-card:active{transform:translateY(-6px) scale(0.998);box-shadow:0 28px 60px rgba(6,58,43,0.12)}
+.card-media{flex:0 0 62px;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(27,132,81,0.06),rgba(31,166,122,0.04));color:var(--primary);font-size:1.6rem}
+.card-media .fa-brands{font-size:1.45rem}
+.card-body{text-align:left}
+.card-title{font-weight:700;color:#083a2a;font-size:1.05rem}
+.card-handle{color:var(--primary);font-weight:600;margin-top:0.25rem}
+
+/* Contact card hover: highlight media */
+.contact-card:hover .card-media, .contact-card:focus .card-media{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;transform:scale(1.04);box-shadow:0 8px 24px rgba(24,132,97,0.12)}
+.contact-card:active .card-media{transform:scale(0.98)}
+
+@media (max-width:840px){
+  .contact-cards{grid-template-columns:1fr;gap:0.95rem}
+  .contact-card{max-width:640px}
+}
+
+/* subtle entrance animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section, .hero-text, .hero-images{animation:fadeUp .7s ease both}
+
+/* Reveal for cards handled by IntersectionObserver */
+.card.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.card.reveal.visible{opacity:1;transform:none}
+
+/* Section headings accent */
+.section h2{position:relative;padding-bottom:0.9rem;margin-bottom:1rem;display:inline-block}
+.section h2::after{content:'';position:absolute;left:0;right:auto;bottom:0;height:6px;width:56px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:6px;box-shadow:0 6px 18px rgba(24,132,97,0.08)}
+
+/* Header scrolled state */
+.site-header.scrolled{background:rgba(255,255,255,0.78);backdrop-filter:blur(10px) saturate(130%);box-shadow:0 6px 20px rgba(6,58,43,0.06)}
+
+/* Nav active link */
+.nav a.active::after{transform:scaleX(1)}
+
+/* Hero image floating animation */
+@keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.hero-images img{animation:floatY 6s ease-in-out infinite;transform-origin:center}
+/* Hero image hover: subtle zoom while hovering */
+.hero-images:hover img{transform:translateY(-6px) scale(1.03)}
+
+/* Buttons: modern hover and slight scale */
+.btn{transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .28s ease,background .18s ease}
+.btn:hover,.btn:focus{transform:translateY(-6px) scale(1.06);box-shadow:0 34px 92px rgba(31,166,122,0.22)}
+
+/* Global card hover polish (ensure consistent across site) */
+.card:hover{transform:translateY(-12px) scale(1.05);box-shadow:0 50px 140px rgba(6,58,43,0.18),0 20px 60px rgba(11,18,20,0.08),0 0 30px rgba(24,132,97,0.16);border-color:rgba(19,132,97,0.12);cursor:pointer}
+
+/* Recipe thumbnails */
+.recipe{overflow:hidden}
+.recipe-thumb{width:100%;height:200px;display:block;object-fit:cover;border-radius:12px 12px 0 0;margin-bottom:0.8rem;transition:transform .4s ease,filter .3s ease}
+.recipe.card{padding:0 1.15rem 1.15rem;display:flex;flex-direction:column;height:100%;flex:1;justify-content:flex-start;transition:transform .3s cubic-bezier(.2,.9,.3,1),box-shadow .3s cubic-bezier(.2,.9,.3,1)} /* keep card padding but remove top padding so image aligns flush */
+.recipe.card h4{margin-top:0}
+.recipe.card p{margin-top:0.4rem;flex:1}
+.recipe.card:hover .recipe-thumb{transform:scale(1.08);filter:brightness(0.98)}
+
+/* Allow hovering the image directly for a stronger zoom */
+.recipe-thumb:hover{transform:scale(1.09)}
+
+/* Recipe card hover: subtle lift and stronger shadow (0.3s ease) */
+.recipe.card:hover{transform:translateY(-12px) scale(1.06);box-shadow:0 60px 160px rgba(6,58,43,0.20),0 24px 80px rgba(11,18,20,0.10),0 0 36px rgba(24,132,97,0.20)}
+
+/* Ensure image doesn't stretch and content area grows to fill card */
+.recipe.card > .recipe-thumb{flex:0 0 auto}
+
+/* Ensure recipe grid items stretch to equal heights */
+#recipes .grid-3{align-items:stretch}
+
+@media (max-width:640px){
+  .recipe-thumb{height:160px}
+}
+
+@media (max-width:640px){
+  .recipe-thumb{height:140px}
+}
+
+@media (max-width:900px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{flex-direction:column-reverse;align-items:flex-start}
+  .hero-images img{width:100%;height:260px}
+}
+@media (max-width:640px){
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .nav{display:none}
+  .nav-toggle{display:inline-block}
+  .container{padding:.9rem}
+  .hero-text h1{font-size:2.1rem}
+  .hero-text p{font-size:.98rem}
+}
+
+/* BMI result dashboard card */
+#bmi #bmi-result{display:flex;justify-content:center;margin-top:1rem}
+.bmi-result-card{width:100%;max-width:620px;background:linear-gradient(180deg,rgba(255,255,255,0.98),#fbfffb);border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 18px 50px rgba(6,58,43,0.08),0 6px 18px rgba(6,58,43,0.04);border:1px solid rgba(10,30,20,0.04);display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;transform:translateY(10px);opacity:0;animation:slideUpFade .45s ease forwards}
+.bmi-result-left{display:flex;flex-direction:column;gap:0.35rem}
+.bmi-result-left h3{margin:0;font-size:0.95rem;letter-spacing:1px;color:#0b2e24}
+.bmi-result-value{font-weight:800;font-size:48px;line-height:1;color:#062e24}
+.bmi-result-status{font-weight:800;font-size:1rem}
+.bmi-result-right{text-align:right}
+.bmi-small{font-size:0.94rem;color:var(--muted);margin-top:0.55rem}
+.bmi-range{margin-top:0.6rem;font-weight:600;color:#123a2c}
+
+/* Status color variants */
+.status-underweight{color:#1e66d1} /* blue */
+.status-normal{color:var(--primary)} /* green */
+.status-overweight{color:#e07b2f} /* orange */
+.status-obese{color:#c9342c} /* red */
+
+@keyframes slideUpFade{to{transform:none;opacity:1}}
+
+@media (max-width:640px){
+  .bmi-result-card{grid-template-columns:1fr;text-align:center;padding:1rem;gap:0.6rem}
+  .bmi-result-right{text-align:center}
+  .bmi-result-value{font-size:44px}
+}
+
+/* accessibility focus */
+a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(31,166,122,0.16);outline-offset:3px}

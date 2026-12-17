@@ -1,0 +1,19 @@
+{
+  "name": "healthylife-main",
+  "version": "1.0.0",
+  "description": "A modern and responsive Health & Nutrition website built using HTML, CSS, and JavaScript.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
